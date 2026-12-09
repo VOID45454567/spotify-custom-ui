@@ -1,0 +1,16 @@
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Logs, caches, and generated local artifacts
+*.log
+.cache/
+dist/
+build/
+
+# Windows and editor noise
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
