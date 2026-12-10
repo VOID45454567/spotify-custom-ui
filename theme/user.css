@@ -16,9 +16,32 @@
 .main-entityHeader-backgroundColor,
 .main-actionBarBackground-background,
 .playlist-playlist-actionBarBackground-background,
-.main-topBar-background {
+.main-topBar-background,
+.main-home-homeHeader {
   background-color: var(--void-background) !important;
   background-image: none !important;
+}
+
+/* Home re-applies its header background while scrolling back to the top. */
+.main-home-homeHeader {
+  background: var(--void-background) !important;
+  background-image: none !important;
+  --background-noise: none !important;
+  transition: none !important;
+}
+
+/* Home filter chips only; sidebar navigation remains available. */
+.main-home-filterChipsContainer [aria-label="Podcasts"],
+.main-home-filterChipsContainer [aria-label="Audiobooks"],
+.main-home-filterChipsContainer [aria-label*="Podcast"],
+.main-home-filterChipsContainer [aria-label*="Audiobook"] {
+  display: none !important;
+}
+
+/* Home cleanup: target only the verified shelf headings, not the whole Home feed. */
+.main-home-homeContent section.main-shelf-shelf[aria-label="Your shows"],
+.main-home-homeContent section.main-shelf-shelf[aria-label*="podcast" i] {
+  display: none !important;
 }
 
 /* Playlist-specific gradient and scrolling backdrop, verified in installed CSS. */
@@ -26,4 +49,31 @@
 .main-topBar-mixingBackground::after {
   background-color: var(--void-background) !important;
   background-image: none !important;
+}
+
+/* Home only: installed JS marks NOW_PLAYING_VIEW with this state class.
+   Other right-sidebar modes (including Queue) remain available.
+   Recheck the state class after Spotify updates. */
+.Root__top-container:has(.main-home-filterChipsContainer)
+  .Root__right-sidebar:not(.RYHNAc0i4J5hDFQSezrw):not(.tOE1XUuopchzEx1_EQwe) {
+  display: none !important;
+}
+
+/* Collapse the unused sidebar column while Home's Now Playing View is hidden. */
+.Root__top-container:has(.main-home-filterChipsContainer)
+  :is(.Root__right-sidebar:not(.RYHNAc0i4J5hDFQSezrw):not(.tOE1XUuopchzEx1_EQwe)) {
+  grid-template-columns: auto 1fr 0 !important;
+  column-gap: 0 !important;
+}
+
+/* Playlist page: hide only the Now Playing View, preserving Queue and other modes. */
+.Root__top-container:has(.playlist-playlist-playlistContent)
+  .Root__right-sidebar:not(.RYHNAc0i4J5hDFQSezrw):not(.tOE1XUuopchzEx1_EQwe) {
+  display: none !important;
+}
+
+.Root__top-container:has(.playlist-playlist-playlistContent)
+  :is(.Root__right-sidebar:not(.RYHNAc0i4J5hDFQSezrw):not(.tOE1XUuopchzEx1_EQwe)) {
+  grid-template-columns: auto 1fr 0 !important;
+  column-gap: 0 !important;
 }
