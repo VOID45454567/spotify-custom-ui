@@ -1,0 +1,29 @@
+/* VOID Spotify: palette from color.ini, with targeted background overrides.
+   The selectors below were verified in the installed Spotify CSS. */
+:root {
+  --void-background: #0C0C0C;
+  --void-surface: #141414;
+  --void-hover: #1C1C1C;
+  --void-selected: #242424;
+  --void-text-primary: #E6E6E6;
+  --void-text-secondary: #888888;
+}
+
+/* No image filters are used: album artwork keeps its original colors. */
+
+/* Header, action-bar gradient/noise, and scrolling top-bar backdrop only.
+   Keep artwork, content, navigation, and playback controls intact. */
+.main-entityHeader-backgroundColor,
+.main-actionBarBackground-background,
+.playlist-playlist-actionBarBackground-background,
+.main-topBar-background {
+  background-color: var(--void-background) !important;
+  background-image: none !important;
+}
+
+/* Playlist-specific gradient and scrolling backdrop, verified in installed CSS. */
+.playlist-playlist-actionBarBackground-background[data-seamless-gradient],
+.main-topBar-mixingBackground::after {
+  background-color: var(--void-background) !important;
+  background-image: none !important;
+}
